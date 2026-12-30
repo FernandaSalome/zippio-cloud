@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Zippio Panel — tokens de marca
+   ============================================================ */
+@theme {
+  --color-ink: #141414;
+  --color-ink-soft: #1f1f1f;
+  --color-line: #e7e5de;
+  --color-paper: #f7f6f2;
+  --color-muted: #6b6b6b;
+  --color-brand: #ffc107;
+  --color-brand-deep: #e5a900;
+  --color-brand-soft: #fff6dc;
+}
+
+:root {
+  --background: #f7f6f2;
+  --foreground: #141414;
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Scrollbar discreto pero visible */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9c6bd transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #c9c6bd;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #a9a69d;
+  background-clip: content-box;
+}
+
+/* Barra de progreso (serie de 7 días) */
+.bar-animate {
+  animation: barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom;
+}
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Destello cuando llega un pedido nuevo */
+@keyframes flashIn {
+  0% {
+    background-color: rgba(255, 193, 7, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash-new {
+  animation: flashIn 1.6s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

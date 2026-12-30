@@ -1,0 +1,27 @@
+# Render Blueprint: toda la plataforma Zippio en un solo servicio (igual que Alfa).
+# - API (NestJS, /api, /realtime, /docs)
+# - Landing + descarga de APK (/)
+# - App Cliente web (/cliente/), App Repartidor web (/reparto/)
+# - Panel Comercio/Admin (/panel/)
+# La base de datos es PostgreSQL externo y gratuito (Neon).
+# Configura DATABASE_URL y JWT_SECRET en Environment del servicio en Render.
+services:
+  - type: web
+    name: zippio-plataforma
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: bash cloud/build.sh
+    startCommand: node cloud/start.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NODE_ENV
+        value: production
+      - key: ZIPPIO_CLOUD
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false

@@ -1,0 +1,22 @@
+{
+  "name": "Zippio — Todo lo que necesitas, en minutos",
+  "short_name": "Zippio",
+  "description": "Pide comida o paquetes, síguelos en vivo y recíbelos en minutos con Zippio.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#FFC107",
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

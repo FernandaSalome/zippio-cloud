@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zippio — Todo lo que necesitas, en minutos</title>
+<meta name="description" content="Zippio conecta clientes, comercios y repartidores. Pide tu comida o paquete, síguelo en vivo y recíbelo en minutos. Descarga gratis la app Zippio para Android (APK) o úsala desde la web.">
+<meta name="keywords" content="Zippio, descargar Zippio, app Zippio, APK Zippio, pedir comida, app de entregas, repartidor, comercio, delivery, Zippio app">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFC107">
+<link rel="canonical" id="canonical" href="https://fernandasalome.github.io/zippio/">
+<meta property="og:title" content="Zippio — Todo lo que necesitas, en minutos">
+<meta property="og:description" content="Pide, sigue y recibe en tiempo real. Descarga gratis la app Zippio para Android o ábrela en la web.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zippio">
+<meta property="og:url" id="ogUrl" content="https://fernandasalome.github.io/zippio/">
+<meta property="og:image" id="ogImage" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zippio — Todo lo que necesitas, en minutos">
+<meta name="twitter:description" content="Pide, sigue y recibe en tiempo real. Descarga la app Zippio gratis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Cpath d='M36 10 18 36h12l-4 18 20-28H32l4-16z' fill='%23FFC107'/%3E%3C/svg%3E">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json" id="ldApp">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zippio","applicationCategory":"LifestyleApplication","operatingSystem":"Android, Web","description":"Zippio conecta clientes, comercios y repartidores para pedir y recibir en minutos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://fernandasalome.github.io/zippio/downloads/Zippio-Cliente.apk"}</script>
+<script>document.documentElement.className += ' js';</script>
+<style>
+  :root{
+    --yellow:#FFC107;
+    --yellow-deep:#E5A900;
+    --ink:#141414;
+    --ink-2:#1F1F1F;
+    --ink-3:#2B2B2B;
+    --paper:#F7F6F2;
+    --white:#FFFFFF;
+    --muted:#6B6B6B;
+    --green:#22C55E;
+    --radius:20px;
+    --shadow:0 18px 50px -18px rgba(20,20,20,.25);
+    --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,92%);margin:0 auto}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:#fff;letter-spacing:-.5px}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--yellow);display:grid;place-items:center}
+  .logo .mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:#D9D9D9;font-size:15px;font-weight:600;transition:color .2s}
+  .nav-links a:hover{color:var(--yellow)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border:none;cursor:pointer;border-radius:999px;padding:12px 24px;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-yellow{background:var(--yellow);color:var(--ink);box-shadow:0 8px 24px -8px rgba(255,193,7,.7)}
+  .btn-yellow:hover{background:#FFCB2E;box-shadow:0 12px 30px -8px rgba(255,193,7,.85)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--ink-3)}
+  .btn-lg{padding:16px 34px;font-size:17px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2.5px;background:#fff;margin:5px 0;border-radius:2px;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:84px 0 100px}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-220px;background:radial-gradient(circle,rgba(255,193,7,.28),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-220px;background:radial-gradient(circle,rgba(255,193,7,.14),transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,193,7,.15);border:1px solid rgba(255,193,7,.45);color:var(--yellow);font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+  .hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.05;letter-spacing:-2px;font-weight:800;margin:22px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--yellow);position:relative}
+  .hero p.lead{font-size:19px;color:#C9C9C9;max-width:520px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:20px;font-size:13.5px;color:#8F8F8F;display:flex;gap:16px;flex-wrap:wrap}
+  .hero-note b{color:#D9D9D9}
+
+  /* phone mockup */
+  .phone{width:300px;margin:0 auto;background:#0B0B0B;border-radius:42px;padding:14px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 2px #2E2E2E;position:relative}
+  .phone .notch{width:110px;height:24px;background:#0B0B0B;border-radius:0 0 16px 16px;position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3}
+  .screen{background:var(--paper);border-radius:30px;overflow:hidden;min-height:540px;padding:34px 16px 16px;color:var(--ink)}
+  .screen .app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .screen .app-top b{font-size:17px;letter-spacing:-.3px}
+  .screen .app-top .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:15px}
+  .map{height:190px;border-radius:16px;background:
+      linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px) 0 0/28px 28px,
+      linear-gradient(135deg,#E9EDDF,#DDE7D4);position:relative;overflow:hidden;margin-bottom:14px}
+  .map .route{position:absolute;inset:0}
+  .map .pin{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;box-shadow:0 6px 14px rgba(0,0,0,.25);border:2.5px solid #fff}
+  .map .pin.a{background:var(--yellow);top:24px;left:34px}
+  .map .pin.b{background:var(--green);bottom:26px;right:38px}
+  .map .courier{position:absolute;top:50%;left:47%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:16px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.35);animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-7px)}}
+  .order-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 26px -14px rgba(0,0,0,.3)}
+  .order-card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .order-card .status{background:rgba(34,197,94,.14);color:#15803D;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px}
+  .order-card h4{font-size:14.5px;margin:8px 0 2px}
+  .order-card small{color:var(--muted);font-size:12px}
+  .progress{height:7px;border-radius:99px;background:#ECECEC;margin-top:12px;overflow:hidden}
+  .progress i{display:block;height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--yellow-deep));animation:fill 2.6s ease-in-out infinite alternate}
+  @keyframes fill{from{width:46%}to{width:86%}}
+  .eta{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;color:var(--muted);font-weight:600}
+  .float-badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;z-index:4}
+  .float-badge.one{top:150px;left:-52px;animation:float 4s ease-in-out infinite}
+  .float-badge.two{bottom:180px;right:-52px;animation:float 4.6s ease-in-out infinite .6s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .float-badge .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+  .ic.y{background:rgba(255,193,7,.25)}
+  .ic.g{background:rgba(34,197,94,.18)}
+
+  /* ---------- STATS ---------- */
+  .stats{background:var(--yellow);color:var(--ink)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0;text-align:center}
+  .stat b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-1px}
+  .stat span{font-size:14px;font-weight:600;opacity:.75}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:96px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+  .sec-head .kicker{color:var(--yellow-deep);font-weight:800;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.4px;font-weight:800;margin:12px 0 14px;line-height:1.12}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:var(--radius);padding:32px 28px;box-shadow:0 10px 40px -24px rgba(0,0,0,.25);border:1px solid rgba(20,20,20,.06);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card .emoji{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+  .card h3{font-size:21px;letter-spacing:-.5px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .card ul{list-style:none;display:grid;gap:8px}
+  .card li{font-size:14.5px;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+  .card li::before{content:"✓";color:var(--yellow-deep);font-weight:900}
+  .e-y{background:rgba(255,193,7,.2)}
+  .e-b{background:rgba(59,130,246,.15)}
+  .e-g{background:rgba(34,197,94,.16)}
+
+  /* ---------- HOW ---------- */
+  .how{background:var(--ink);color:#fff}
+  .how .sec-head h2{color:#fff}
+  .how .sec-head p{color:#A8A8A8}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px 22px;position:relative;transition:border-color .25s,transform .25s}
+  .step:hover{border-color:rgba(255,193,7,.5);transform:translateY(-5px)}
+  .step .n{counter-increment:step;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:19px;display:grid;place-items:center;margin-bottom:16px}
+  .step .n::before{content:counter(step)}
+  .step h4{font-size:17.5px;margin-bottom:8px;letter-spacing:-.3px}
+  .step p{color:#A8A8A8;font-size:14.5px}
+
+  /* ---------- FEATURES ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:#fff;border-radius:var(--radius);padding:26px;border:1px solid rgba(20,20,20,.07);transition:transform .25s}
+  .feat:hover{transform:translateY(-5px)}
+  .feat .ico{width:46px;height:46px;border-radius:13px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;margin-bottom:16px}
+  .feat .ico svg{width:23px;height:23px}
+  .feat h4{font-size:17px;margin-bottom:7px;letter-spacing:-.3px}
+  .feat p{color:var(--muted);font-size:14.5px}
+
+  /* ---------- DOWNLOAD ---------- */
+  .download{background:linear-gradient(180deg,var(--yellow) 0%,#FFD54A 100%);color:var(--ink);position:relative;overflow:hidden}
+  .download::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(20,20,20,.12),transparent 65%)}
+  .dl-inner{position:relative;z-index:2;text-align:center;max-width:760px;margin:0 auto}
+  .dl-inner h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-1.6px;font-weight:800;line-height:1.1;margin-bottom:16px}
+  .dl-inner p{font-size:18px;opacity:.8;margin-bottom:34px}
+  .dl-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn-play{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 30px;border-radius:16px;font-weight:700}
+  .btn-play small{display:block;font-size:11px;font-weight:500;opacity:.7;letter-spacing:.4px}
+  .btn-play b{font-size:16.5px}
+  .btn-play.soon{opacity:.55;cursor:not-allowed}
+  .dl-meta{margin-top:26px;font-size:14px;font-weight:600;opacity:.75;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#9C9C9C;padding:56px 0 34px;font-size:14.5px}
+  .foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-bottom:34px}
+  .foot-grid .logo{margin-bottom:12px}
+  .foot-col h5{color:#fff;font-size:15px;margin-bottom:14px}
+  .foot-col a{display:block;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:var(--yellow)}
+  .foot-about{max-width:300px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+
+  /* ---------- REVEAL (solo si hay JS: sin JS el contenido siempre visible) ---------- */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none !important}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-cta,.hero-note{justify-content:center}
+    .cards3,.feat-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .float-badge.one{left:-10px}
+    .float-badge.two{right:-10px}
+  }
+  @media(max-width:640px){
+    .nav-links{position:fixed;inset:68px 0 auto 0;background:var(--ink);flex-direction:column;gap:0;padding:10px 0 22px;border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-140%);transition:transform .3s}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{padding:14px 24px;width:100%;font-size:16px}
+    .nav-links .btn{margin:10px 24px 0}
+    .burger{display:block}
+    .cards3,.feat-grid,.steps{grid-template-columns:1fr}
+    section.block{padding:70px 0}
+    .hero{padding:60px 0 80px}
+    .phone{width:270px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark"><svg viewBox="0 0 64 64"><path d="M36 10 18 36h12l-4 18 20-28H32l4-16z" fill="#141414"/></svg></span>
+      Zippio
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#para-ti">Para ti</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#ventajas">Ventajas</a>
+      <a class="btn btn-yellow" href="#descarga">Descargar app</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">● Plataforma on-demand</span>
+      <h1>Tu ciudad, a un <em>toque</em> de distancia.</h1>
+      <p class="lead">Zippio conecta clientes, comercios y repartidores para que todo llegue en minutos: pide lo que quieras, síguelo en vivo y recíbelo en tu puerta.</p>
+      <div class="hero-cta">
+        <a class="btn btn-yellow btn-lg" href="#descarga">⬇ Descargar la app</a>
+        <a class="btn btn-ghost btn-lg" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <div class="hero-note">
+        <span><b>Gratis</b> para clientes</span>
+        <span><b>Tiempo real</b> de principio a fin</span>
+        <span><b>Android</b> · Web</span>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="float-badge one"><span class="ic y">⚡</span> Pedido confirmado</div>
+      <div class="float-badge two"><span class="ic g">✓</span> Entregado en 22 min</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="app-top"><b>Tu pedido va en camino</b><span class="dot">📦</span></div>
+          <div class="map">
+            <svg class="route" viewBox="0 0 300 190" preserveAspectRatio="none">
+              <path d="M52 44 C 110 70, 150 90, 246 152" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+            </svg>
+            <span class="pin a">🏪</span>
+            <span class="courier">🛵</span>
+            <span class="pin b">🏠</span>
+          </div>
+          <div class="order-card">
+            <div class="row">
+              <b style="font-size:14px">ZIP-2026-000042</b>
+              <span class="status">EN CAMINO</span>
+            </div>
+            <h4>Burger Central · 2 artículos</h4>
+            <small>Cra 7 #40-15 → Casa</small>
+            <div class="progress"><i></i></div>
+            <div class="eta"><span>Repartidor: Diego</span><span>Llega en ~8 min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>100%</b><span>Seguimiento en vivo</span></div>
+    <div class="stat"><b>3</b><span>Interfaces: cliente, repartidor y comercio</span></div>
+    <div class="stat"><b>~25 min</b><span>Tiempo promedio de entrega</span></div>
+    <div class="stat"><b>4.5 ★</b><span>Valoración de repartidores</span></div>
+  </div>
+</div>
+
+<!-- ================= PARA TI ================= -->
+<section class="block" id="para-ti">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Una plataforma, tres mundos</span>
+      <h2>Zippio es para ti, seas quien seas</h2>
+      <p>Tanto si pides, si repartes como si vendes: todo sucede en la misma app, en tiempo real.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal">
+        <div class="emoji e-y">🛍️</div>
+        <h3>Para clientes</h3>
+        <p>Pide en segundos desde tu comercio favorito y sigue cada paso del pedido.</p>
+        <ul>
+          <li>Catálogo con búsqueda y ofertas</li>
+          <li>Pago seguro o efectivo</li>
+          <li>Mapa con el repartidor en vivo</li>
+          <li>Reseñas tras la entrega</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="emoji e-b">🛵</div>
+        <h3>Para repartidores</h3>
+        <p>Trabaja cuando quieras: toma pedidos cerca de ti y cobra por entrega.</p>
+        <ul>
+          <li>Bandeja de pedidos disponibles</li>
+          <li>Ruta y estados con un toque</li>
+          <li>Encendido/apagado en línea</li>
+          <li>Historial y ganancias claras</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="emoji e-g">🏪</div>
+        <h3>Para comercios</h3>
+        <p>Vende más sin complicaciones: recibe pedidos al instante y gestiona tu menú.</p>
+        <ul>
+          <li>Pedidos entrantes en vivo</li>
+          <li>Menú e inventario al día</li>
+          <li>Métricas de ventas</li>
+          <li>Reseñas de tus clientes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section class="block how" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" style="color:var(--yellow)">Así de fácil</span>
+      <h2>Cómo funciona Zippio</h2>
+      <p>Del antojo a la puerta en cuatro pasos, con total transparencia.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n"></div><h4>Elige</h4><p>Explora comercios, añade tus favoritos al carrito y confirma tu dirección.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>Paga</h4><p>Tarjeta, billetera o efectivo. El precio final siempre lo calcula el servidor, sin sorpresas.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>Sigue</h4><p>Mira en el mapa cómo el repartidor recoge y se acerca, minuto a minuto, en vivo.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>Recibe</h4><p>Recibe tu pedido, califica la experiencia y vuelve a pedir cuando quieras.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENTAJAS ================= -->
+<section class="block" id="ventajas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Por qué Zippio</span>
+      <h2>Pensado para que todo fluya</h2>
+      <p>Una experiencia rápida y confiable para los tres lados de la entrega.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h4>Tiempo real de verdad</h4>
+        <p>Estados, posición y notificaciones al instante vía WebSocket: sin recargar nada.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Pagos transparentes</h4>
+        <p>Los precios y la tarifa de envío siempre se calculan en el servidor. Lo que ves es lo que pagas.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h4>Entregas ágiles</h4>
+        <p>Los repartidores reclaman pedidos listos con un toque y avanzan por estados claros.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h4>Reseñas verificadas</h4>
+        <p>Solo quien recibió el pedido puede calificar. Ratings reales de comida y entrega.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></div>
+        <h4>Web y Android</h4>
+        <p>Úsalo desde el navegador o instálalo en tu celular: la misma experiencia, donde estés.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4>Multi-rol integrado</h4>
+        <p>Clientes, repartidores y comercios en una sola plataforma con roles y permisos claros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESCARGA ================= -->
+<section class="block download" id="descarga">
+  <div class="wrap dl-inner reveal">
+    <h2>Llévate Zippio a tu teléfono</h2>
+    <p>Descarga la app gratis, inicia sesión con tu cuenta y empieza a pedir en minutos.</p>
+    <div class="dl-btns">
+      <a class="btn btn-dark btn-lg" href="downloads/Zippio-Cliente.apk" download>⬇ Descargar APK (Android)</a>
+      <span class="btn-play soon" title="Próximamente">
+        <span style="font-size:24px">▶</span>
+        <span style="text-align:left"><small>PRÓXIMAMENTE EN</small><b>Google Play</b></span>
+      </span>
+    </div>
+    <div class="dl-btns" id="webApps" style="display:none;margin-top:14px">
+      <a class="btn btn-yellow" id="webCliente" href="#">Abrir App Cliente (web)</a>
+      <a class="btn btn-yellow" id="webReparto" href="#">App Repartidor (web)</a>
+      <a class="btn btn-yellow" id="webPanel" href="#">Panel del comercio</a>
+    </div>
+    <div class="dl-meta">
+      <span>✓ Android 7.0 o superior</span>
+      <span>✓ 53 MB</span>
+      <span>✓ Versión 0.1.0</span>
+      <span>✓ Instalación segura</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" href="#top">
+          <span class="mark"><svg viewBox="0 0 64 64"><path d="M36 10 18 36h12l-4 18 20-28H32l4-16z" fill="#141414"/></svg></span>
+          Zippio
+        </a>
+        <p>La plataforma on-demand que conecta tu ciudad: comida, paquetes y todo lo que necesitas, en minutos.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Producto</h5>
+        <a href="#para-ti">Para ti</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#descarga">Descargar</a>
+      </div>
+      <div class="foot-col">
+        <h5>Comercios</h5>
+        <a href="#para-ti">Vender en Zippio</a>
+        <a href="#descarga">Panel del comercio</a>
+      </div>
+      <div class="foot-col">
+        <h5>Repartidores</h5>
+        <a href="#para-ti">Trabaja con nosotros</a>
+        <a href="#descarga">App del repartidor</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Zippio. Todos los derechos reservados.</span>
+      <span>Hecho con pasión 🟡</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Año
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // SEO: canonical, OpenGraph y datos estructurados apuntan siempre al dominio
+  // público real donde se publique esta landing (sin IP ni dominio cocinado).
+  (function () {
+    const urlActual = location.href;
+    const canon = document.getElementById('canonical');
+    const ogUrl = document.getElementById('ogUrl');
+    const ogImage = document.getElementById('ogImage');
+    if (canon) canon.href = urlActual;
+    if (ogUrl) ogUrl.content = urlActual;
+    if (ogImage) ogImage.content = new URL('og-image.png', urlActual).href;
+    const ld = document.getElementById('ldApp');
+    if (ld) {
+      try {
+        const data = JSON.parse(ld.textContent);
+        data.url = urlActual;
+        data.downloadUrl = new URL('downloads/Zippio-Cliente.apk', urlActual).href;
+        data.image = new URL('og-image.png', urlActual).href;
+        ld.textContent = JSON.stringify(data);
+      } catch (e) {}
+    }
+  })();
+
+  // Versiones web (cliente / repartidor / panel) cuando la landing está publicada
+  // en un dominio HTTPS. En dominio propio apuntan a cliente./reparto./panel.;
+  // en hosting con subruta (p. ej. usuario.github.io/zippio) usan carpetas locales.
+  (function () {
+    const host = location.hostname;
+    const esLocal = host === 'localhost' || host === '127.0.0.1' ||
+      host.startsWith('10.') || host.startsWith('192.168.') ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    if (esLocal || !host.includes('.')) return;
+    const box = document.getElementById('webApps');
+    if (!box) return;
+    const rootHost = host.startsWith('www.') ? host.slice(4) : host;
+    const proto = location.protocol === 'http:' ? 'http:' : 'https:';
+    const conSubdominios = !rootHost.endsWith('.github.io') && !rootHost.endsWith('.pages.dev') &&
+      !rootHost.endsWith('.netlify.app') && !rootHost.endsWith('.vercel.app');
+    document.getElementById('webCliente').href = conSubdominios
+      ? `${proto}//cliente.${rootHost}/` : new URL('cliente/', location.href).href;
+    document.getElementById('webReparto').href = conSubdominios
+      ? `${proto}//reparto.${rootHost}/` : new URL('reparto/', location.href).href;
+    document.getElementById('webPanel').href = conSubdominios
+      ? `${proto}//panel.${rootHost}/` : new URL('panel/', location.href).href;
+    box.style.display = 'flex';
+  })();
+
+  // Animación al hacer scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

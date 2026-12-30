@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fernandasalome.github.io/zippio/sitemap.xml
