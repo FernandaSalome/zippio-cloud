@@ -5,13 +5,13 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 echo "==> Backend (NestJS + Prisma)"
 cd "$ROOT/backend"
-npm ci --no-audit --no-fund
+npm ci --include=dev --no-audit --no-fund
 npx prisma generate
 npm run build
 
 echo "==> Panel (Next.js export estatico bajo /panel)"
 cd "$ROOT/admin_panel"
-npm ci --no-audit --no-fund
+npm ci --include=dev --no-audit --no-fund
 ZIPPIO_CLOUD=1 npm run build
 
 echo "==> Armando carpeta cloud/"
