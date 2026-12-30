@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fernandasalome.github.io/zippio/sitemap.xml
+Sitemap: https://zippio-plataforma.onrender.com/sitemap.xml

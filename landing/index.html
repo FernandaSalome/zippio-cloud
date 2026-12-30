@@ -8,19 +8,19 @@
 <meta name="keywords" content="Zippio, descargar Zippio, app Zippio, APK Zippio, pedir comida, app de entregas, repartidor, comercio, delivery, Zippio app">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFC107">
-<link rel="canonical" id="canonical" href="https://fernandasalome.github.io/zippio/">
+<link rel="canonical" id="canonical" href="https://zippio-plataforma.onrender.com/">
 <meta property="og:title" content="Zippio — Todo lo que necesitas, en minutos">
 <meta property="og:description" content="Pide, sigue y recibe en tiempo real. Descarga gratis la app Zippio para Android o ábrela en la web.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zippio">
-<meta property="og:url" id="ogUrl" content="https://fernandasalome.github.io/zippio/">
+<meta property="og:url" id="ogUrl" content="https://zippio-plataforma.onrender.com/">
 <meta property="og:image" id="ogImage" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zippio — Todo lo que necesitas, en minutos">
 <meta name="twitter:description" content="Pide, sigue y recibe en tiempo real. Descarga la app Zippio gratis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Cpath d='M36 10 18 36h12l-4 18 20-28H32l4-16z' fill='%23FFC107'/%3E%3C/svg%3E">
 <link rel="manifest" href="site.webmanifest">
-<script type="application/ld+json" id="ldApp">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zippio","applicationCategory":"LifestyleApplication","operatingSystem":"Android, Web","description":"Zippio conecta clientes, comercios y repartidores para pedir y recibir en minutos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://fernandasalome.github.io/zippio/downloads/Zippio-Cliente.apk"}</script>
+<script type="application/ld+json" id="ldApp">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zippio","applicationCategory":"LifestyleApplication","operatingSystem":"Android, Web","description":"Zippio conecta clientes, comercios y repartidores para pedir y recibir en minutos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://zippio-plataforma.onrender.com/downloads/Zippio-Cliente.apk"}</script>
 <script>document.documentElement.className += ' js';</script>
 <style>
   :root{
@@ -492,8 +492,8 @@
   })();
 
   // Versiones web (cliente / repartidor / panel) cuando la landing está publicada
-  // en un dominio HTTPS. En dominio propio apuntan a cliente./reparto./panel.;
-  // en hosting con subruta (p. ej. usuario.github.io/zippio) usan carpetas locales.
+  // en un dominio HTTPS. En el servicio unico de Render (y en GitHub Pages)
+  // viven en subcarpetas del mismo origen: /cliente/, /reparto/, /panel/.
   (function () {
     const host = location.hostname;
     const esLocal = host === 'localhost' || host === '127.0.0.1' ||
@@ -502,16 +502,9 @@
     if (esLocal || !host.includes('.')) return;
     const box = document.getElementById('webApps');
     if (!box) return;
-    const rootHost = host.startsWith('www.') ? host.slice(4) : host;
-    const proto = location.protocol === 'http:' ? 'http:' : 'https:';
-    const conSubdominios = !rootHost.endsWith('.github.io') && !rootHost.endsWith('.pages.dev') &&
-      !rootHost.endsWith('.netlify.app') && !rootHost.endsWith('.vercel.app');
-    document.getElementById('webCliente').href = conSubdominios
-      ? `${proto}//cliente.${rootHost}/` : new URL('cliente/', location.href).href;
-    document.getElementById('webReparto').href = conSubdominios
-      ? `${proto}//reparto.${rootHost}/` : new URL('reparto/', location.href).href;
-    document.getElementById('webPanel').href = conSubdominios
-      ? `${proto}//panel.${rootHost}/` : new URL('panel/', location.href).href;
+    document.getElementById('webCliente').href = new URL('cliente/', location.href).href;
+    document.getElementById('webReparto').href = new URL('reparto/', location.href).href;
+    document.getElementById('webPanel').href = new URL('panel/', location.href).href;
     box.style.display = 'flex';
   })();
 
