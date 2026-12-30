@@ -1,4 +1,4 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule, JwtModuleOptions, JwtSignOptions } from '@nestjs/jwt';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
@@ -17,7 +17,6 @@ import { ReviewsModule } from './modules/reviews/reviews.module';
 import { AddressesModule } from './modules/addresses/addresses.module';
 import { CouriersModule } from './modules/couriers/couriers.module';
 import { HealthModule } from './modules/health/health.module';
-import { CloudStaticMiddleware } from './common/middleware/cloud-static.middleware';
 
 @Module({
   imports: [
@@ -51,8 +50,4 @@ import { CloudStaticMiddleware } from './common/middleware/cloud-static.middlewa
     { provide: APP_GUARD, useClass: ThrottlerGuard },
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(CloudStaticMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}

@@ -5,12 +5,18 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+import { createCloudStaticHandler } from './common/middleware/cloud-static.middleware';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // Detrás de Caddy / Render / Railway: respeta X-Forwarded-* (IP real, HTTPS).
   app.set('trust proxy', 1);
+
+  // En Render sirve landing, APK y webs antes del router de Nest (sin prefijo /api).
+  if (process.env.ZIPPIO_CLOUD === '1') {
+    app.use(createCloudStaticHandler());
+  }
 
   app.setGlobalPrefix('api');
 
